@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://db5qhvlqlnwbe"]
+
+[ext_resource type="AudioStream" uid="uid://cm7mjgirlxrnb" path="res://menu/naruto.mp3" id="1_j0t7f"]
+[ext_resource type="Script" uid="uid://wmmsdfqibcn" path="res://menu/menu.gd" id="1_pbjm4"]
+[ext_resource type="Texture2D" uid="uid://cwr8frajax402" path="res://menu/fondo.jpg" id="2_g18jx"]
+[ext_resource type="FontFile" uid="uid://dypabfayuttyi" path="res://menu/fuente.otf" id="3_6nwqt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pbjm4"]
+font = ExtResource("3_6nwqt")
+font_size = 100
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="menu" type="Control" unique_id=664660445]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pbjm4")
+
+[node name="audio_menu" type="AudioStreamPlayer2D" parent="." unique_id=891944332]
+stream = ExtResource("1_j0t7f")
+autoplay = true
+parameters/looping = true
+
+[node name="sprite_menu" type="Sprite2D" parent="." unique_id=1429382994]
+position = Vector2(575.99994, 324.00003)
+scale = Vector2(1.0666665, 0.8492792)
+texture = ExtResource("2_g18jx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=539256286]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 530.0
+offset_right = 220.0
+offset_bottom = 623.0
+
+[node name="lbl_opciones" type="Label" parent="VBoxContainer" unique_id=311983955]
+layout_mode = 2
+text = "Opciones:"
+
+[node name="btn_start" type="Button" parent="VBoxContainer" unique_id=1946984494]
+layout_mode = 2
+text = "Start"
+
+[node name="btn_exit" type="Button" parent="VBoxContainer" unique_id=1906276457]
+layout_mode = 2
+text = "Exit"
+
+[node name="lbl_narute" type="Label" parent="." unique_id=1190597668]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 400.0
+offset_right = 284.0
+offset_bottom = 531.0
+text = "Narute"
+label_settings = SubResource("LabelSettings_pbjm4")
+
+[connection signal="pressed" from="VBoxContainer/btn_start" to="." method="_on_btn_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/btn_exit" to="." method="_on_btn_end_pressed"]
